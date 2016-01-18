@@ -1,5 +1,5 @@
 ![NetAssist logo](http://new.netassist.ua/themes/armada/_sysimg/logo.png)
 
-NetAssist LLC
+[NetAssist LLC](http://netassist.ua) - **LIR, IP Transit, connectivity services for business.**
 
-**2016**
+Ukraine, Kyiv, Striletska street 7/6
