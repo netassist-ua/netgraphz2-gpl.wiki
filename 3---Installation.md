@@ -74,3 +74,7 @@ In Debian Jessie you can install it all by following commands:
       * Edit copied site definition file in the apache2 directory. Change ServerName, DocumentRoot, ServerAdmin, Directory section path and ProxyPassMatch to your actual values.
       * Enable NetGraphz2 site by executing command `a2ensite 001-netgraphz2`
 * Restart PHP-FPM. For Debian Jessie use `service php5-fpm restart` command.
+## gRPC installation
+
+# Backend daemon installation
+# 
