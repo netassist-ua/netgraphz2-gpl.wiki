@@ -141,10 +141,10 @@ For Debian Jessie use `service php5-fpm restart` command.
 
 * Enable gRPC extension for PHP. Add line `extension=grpc.so` into your php.ini. 
 
-For Debian Jessie:
+   For Debian Jessie:
 
-`echo 'extension=grpc.so' > /etc/php5/mods-available/grpc.ini `
+   `echo 'extension=grpc.so' > /etc/php5/mods-available/grpc.ini `
 
-`php5enmod grpc`
+   `php5enmod grpc`
 
 # Backend daemon installation
