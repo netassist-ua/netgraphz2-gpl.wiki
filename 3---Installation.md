@@ -1,3 +1,7 @@
+# Unpacking
+* Clone or unpack release distribution archive into `/opt/netgraphz2`. You can setup NetGraphz2 into the custom path modifying configuration directives right way.
+* Every file and executable relative path is specified in respect of /opt/netgraphz2 in the instruction below.
+
 # Prerequirements installation
 * Install required applications and components: Neo4j, MongoDB, Node.js >= 0.10.2, PHP >= 5.6 + FPM, PHP phalcon extension, Apache HTTPd or NGINX web-server with FastCGI support (we recommend to use Apache 2.4 with proxy_fcgi extension), Python2 >= 2.7.5, Icinga 2, Golang runtime >= 1.3.3
 
@@ -52,4 +56,21 @@ In Debian Jessie you can install it all by following commands:
 ` php5enmod spl_types `
 
 * Configure PHP FPM:
- *  Set listening TCP port to 9000 for pool (/etc/php5/fpm/pool.d/www.conf in Debian).
+ *  Set listening TCP port to 9000 for pool (/etc/php5/fpm/pool.d/www.conf in Debian):
+
+   `listen = 127.0.0.1:9000`
+
+    and comment or delete line
+ 
+    `listen = /var/run/php5-fpm.sock`
+
+     Change automatic restart parameters (PHP sometimes falls down with SEGV) for daemon (/etc/php5/fpm/php-fpm.conf in Debian): 
+
+     `emergency_restart_threshold = 2`
+
+     `emergency_restart_interval = 5s`
+* Configure your web-server to enable URL rewrite, PHP FastCGI processing. Point web-site root directory to `/opt/netgraphz2/web-phalcon/public`. If you want to use Apache 2.4 on Debian Jessie, you can follow next steps:
+      * Copy basic site definition (001-netgraphz2.conf) from apache2 subfolder of the installation directory to your apache2 site-available directory (/etc/apache2/sites-available). 
+      * Edit copied site definition file in the apache2 directory. Change ServerName, DocumentRoot, ServerAdmin, Directory section path and ProxyPassMatch to your actual values.
+      * Enable NetGraphz2 site by executing command `a2ensite 001-netgraphz2`
+* Restart PHP-FPM. For Debian Jessie use `service php5-fpm restart` command.
