@@ -3,6 +3,8 @@
 * Every file and executable relative path is specified in respect of /opt/netgraphz2 in the instruction below.
 
 # Prerequirements installation
+
+## Basic packages
 * Install required applications and components: Neo4j, MongoDB, Node.js >= 0.10.2, PHP >= 5.6 + FPM, PHP phalcon extension, Apache HTTPd or NGINX web-server with FastCGI support (we recommend to use Apache 2.4 with proxy_fcgi extension), Python2 >= 2.7.5, Icinga 2, Golang runtime >= 1.3.3
 
 In Debian Jessie you can install it all by following commands:
@@ -80,24 +82,60 @@ For Debian Jessie use `service php5-fpm restart` command.
 ## gRPC installation
 * Download and install protobuf 3
    * Download release package: 
-   `wget https://github.com/google/protobuf/archive/v3.0.0-beta-2.zip`
+
+     `wget https://github.com/google/protobuf/archive/v3.0.0-beta-2.zip`
   
    * Unpack release package:
    `unzip -x v3.0.0-beta-2.zip`
 
-   * Install prequirements: curl, autoconf, automake, libtool g++. For Debian Jessie: 
-   ` apt-get install curl autoconf automake libtool g"++"`
+   * Install prequirements: curl, autoconf, automake, libtool g++, gcc, make.
+
+     For Debian Jessie: 
+     `apt-get install curl autoconf automake libtool g"++"`
 
    * Compile and install: 
    
-   ` ./autogen.sh `
-   ` ./configure `
-   ` make `
-   ` make install `
+     `cd protobuf-3.0.0-beta-2` 
 
-* Download gRPC 0.12 release: 
-  ` wget https://github.com/grpc/grpc/archive/release-0_12_0.zip `
-* Install dependencies: zlib. For Debian execute: 
-`apt-get install zlib1g-dev`
+     `./autogen.sh `
 
+     `./configure `
+
+     `make`
+
+     `make install `
+
+     `ldconfig`
+
+* Download gRPC 0.10.2 release: 
+
+   `wget "https://github.com/grpc/grpc/archive/release-0_10_2.zip"`
+
+* Install dependencies: zlib, openssl development files. For Debian execute: 
+
+   `apt-get install zlib1g-dev libssl-dev`
+
+* Unpack gRPC release package:
+
+   `unzip -x release-0_10_2.zip`
+
+* Compile and install
+   
+   `cd grpc-release-0_10_2`
+ 
+   `make`
+   
+   `make install`
+
+* Compile and install PHP gRPC extension:
+   
+   `cd src/php/ext/grpc`
+
+   `phpize`
+
+   `./configure`
+
+   `make`
+
+   `make install`
 # Backend daemon installation
