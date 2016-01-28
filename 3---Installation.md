@@ -23,7 +23,7 @@ In Debian Jessie you can install it all by following commands:
 
 ` apt-get update `
 
-` apt-get install neo4j icinga2 mongodb python python-dev python-pip nodejs apache2 golang php5-dev gcc libpcre3-dev git php5 php5-fpm php5-mongo php5-json php5-mysql php5-imagick php5-intl php5-gd php5-memcache php5-memcached  php5-rrd php-pear php5-mcrypt `
+` apt-get install neo4j icinga2 mongodb python python-dev python-pip nodejs apache2 golang php5-dev gcc libpcre3-dev git php5 php5-fpm php5-mongo php5-json php5-mysql php5-imagick php5-intl php5-gd php5-memcache php5-memcached  php5-rrd php-pear php5-mcrypt make `
 
 * Install py2neo Python2 extension. Required to run Icinga2 configuration generator script, importer scripts for our customer. If you set up graph from the stratch, probably you don't need this extensions so you can skip this step.
 
@@ -73,8 +73,31 @@ In Debian Jessie you can install it all by following commands:
       * Copy basic site definition (001-netgraphz2.conf) from apache2 subfolder of the installation directory to your apache2 site-available directory (/etc/apache2/sites-available). 
       * Edit copied site definition file in the apache2 directory. Change ServerName, DocumentRoot, ServerAdmin, Directory section path and ProxyPassMatch to your actual values.
       * Enable NetGraphz2 site by executing command `a2ensite 001-netgraphz2`
-* Restart PHP-FPM. For Debian Jessie use `service php5-fpm restart` command.
+* Restart PHP-FPM.
+
+For Debian Jessie use `service php5-fpm restart` command.
+
 ## gRPC installation
+* Download and install protobuf 3
+   * Download release package: 
+   `wget https://github.com/google/protobuf/archive/v3.0.0-beta-2.zip`
+  
+   * Unpack release package:
+   `unzip -x v3.0.0-beta-2.zip`
+
+   * Install prequirements: curl, autoconf, automake, libtool g++. For Debian Jessie: 
+   ` apt-get install curl autoconf automake libtool g"++"`
+
+   * Compile and install: 
+   
+   ` ./autogen.sh `
+   ` ./configure `
+   ` make `
+   ` make install `
+
+* Download gRPC 0.12 release: 
+  ` wget https://github.com/grpc/grpc/archive/release-0_12_0.zip `
+* Install dependencies: zlib. For Debian execute: 
+`apt-get install zlib1g-dev`
 
 # Backend daemon installation
-# 
