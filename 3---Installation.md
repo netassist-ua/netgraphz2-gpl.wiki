@@ -55,7 +55,7 @@ In Debian Jessie you can install it all by following commands:
 
 ` echo 'extension=spl_types.so' > /etc/php5/mods-available/spl_types.ini `
 
-` php5enmod spl_types `
+` php5enmod spl_types`
 
 * Configure PHP FPM:
  *  Set listening TCP port to 9000 for pool (/etc/php5/fpm/pool.d/www.conf in Debian):
@@ -138,4 +138,13 @@ For Debian Jessie use `service php5-fpm restart` command.
    `make`
 
    `make install`
+
+* Enable gRPC extension for PHP. Add line `extension=grpc.so` into your php.ini. 
+
+For Debian Jessie:
+
+`echo 'extension=grpc.so' > /etc/php5/mods-available/grpc.ini `
+
+`php5enmod grpc`
+
 # Backend daemon installation
