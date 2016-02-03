@@ -73,7 +73,7 @@ Install required packages
 
     and comment or delete line
  
-    `listen = /var/run/php5-fpm.sock`
+   `listen = /var/run/php5-fpm.sock`
 
      Change automatic restart parameters (PHP sometimes falls down with SEGV) for daemon (/etc/php5/fpm/php-fpm.conf in Debian): 
 
@@ -105,12 +105,12 @@ For Debian Jessie use `service php5-fpm restart` and `service apache2 restart` c
 
    * Compile and install: 
    
-    cd protobuf-3.0.0-beta-2
-    ./autogen.sh
-    ./configure
-    make
-    make install
-    ldconfig
+        cd protobuf-3.0.0-beta-2
+        ./autogen.sh
+        ./configure
+        make
+        make install
+        ldconfig
 
 * Download gRPC 0.10.2 release: 
 
@@ -126,31 +126,24 @@ For Debian Jessie use `service php5-fpm restart` and `service apache2 restart` c
 
 * Compile and install
    
-   `cd grpc-release-0_10_2`
- 
-   `make`
-   
-   `make install`
+        cd grpc-release-0_10_2
+        make
+        make install
 
 * Compile and install PHP gRPC extension:
    
-   `cd src/php/ext/grpc`
-
-   `phpize`
-
-   `./configure`
-
-   `make`
-
-   `make install`
+        cd src/php/ext/grpc
+        phpize
+        ./configure
+        make
+        make install
 
 * Enable gRPC extension for PHP. Add line `extension=grpc.so` into your php.ini. 
 
    For Debian Jessie:
 
-   `echo 'extension=grpc.so' > /etc/php5/mods-available/grpc.ini `
-
-   `php5enmod grpc`
+        echo 'extension=grpc.so' > /etc/php5/mods-available/grpc.ini
+        php5enmod grpc
 
 # Notifications server
 First of all you should install Node.js and NPM (Node.js package manager). You need Node.js version 0.10.2 or later to run notification server. Usual steps for Debian Jessie +:
@@ -185,49 +178,34 @@ In order to obtain dependencies you should have Bazaar and Git client installed.
 
 Backend package use some external dependencies easy to obtain by Go utilities. Change directory to your installation location and execute following commands: 
 
-`cd backend`
-
-`source ./set_env`
-
-`pushd .`
-
-`cd src/ng_backend`
-
-`go get`
-
-`popd`
-
-`pushd .`
-
-`cd src/ng_cli`
-
-`go get`
-
-`popd`
+    cd backend
+    source ./set_env
+    pushd .
+    cd src/ng_backend
+    go get
+    popd
+    pushd .
+    cd src/ng_cli
+    go get
+    popd
 
 ## Build and install backend:
 The final step is to build and install binaries. Change directory to your installation location and execute following commands: 
 
-`cd backend`
-
-`source ./set_env`
-
-`go build ng_backend`
-
-`go build ng_cli`
-
-`go install ng_backend`
-
-`go install ng_cli`
+    cd backend
+    source ./set_env
+    go build ng_backend
+    go build ng_cli
+    go install ng_backend
+    go install ng_cli
 
 Backend binary will be placed into `backend/bin` folder of the installation directory. There is a sample configuration file named `config.json` available at the same location.
 
 ## Systemd startup unit
 We have a systemd startup file for backend. It has path `/opt/netgraphz2-gpl` default path to the notification server application. If you have other installation location, you can change path by modifying this startup definition file. To enable this startup definition:
 
-`cp systemd/netgraphz2.backend.service /lib/systemd/system`
-
-`systemctl enable netgraphz2.backend`
+    cp systemd/netgraphz2.backend.service /lib/systemd/system
+    systemctl enable netgraphz2.backend
 
 
 # Web frontend
@@ -239,9 +217,8 @@ After installation of required packages, installing web frontend is easy.
 If you want to use Apache 2.4 on Debian Jessie, you can follow next steps:
 * Execute from installation directory:
 
-`mkdir web-phalcon/app/cache`
-
-`chown 777 web-phalcon/app/cache`
+    mkdir web-phalcon/app/cache`
+    chown 777 web-phalcon/app/cache`
 
 * Copy basic site definition (001-netgraphz2.conf) from `apache2` subfolder of the installation directory to your apache2 site-available directory (`/etc/apache2/sites-available`). 
 * Edit copied site definition file in the apache2 directory. Change ServerName, DocumentRoot, ServerAdmin, Directory section path and ProxyPassMatch to your actual values.
