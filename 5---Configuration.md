@@ -161,3 +161,73 @@ Layout algorithm paramaters
 | slowDown | Slow down coefficient for equations of motion step integration | float | 0.2 |
 | infinite | Infinite simulation, don't count on potential energies values. Not implemented yet. | boolean | true |
 
+
+## UI section
+
+User interface configuration
+
+### Node panel subsection
+
+Node information panel UI configuration. Called `node_panel`.
+
+| Variable name | Description | Type | Example (default) |
+|----------------------------|---------------------------------------------------------------------------------------------------------|----------|----------------------------------------------------------------------------------------------------------------------------------------|
+| node_panel_id | Node panel DOM element identifier | string | 'node_panel' |
+| node_panel_close_button_id | Node panel close button DOM element id | string | 'node_panel_close' |
+| fadeTime | Time to fade out panel in milliseconds | integer | 400 |
+| holdTime | Time to hold panel in milliseconds | integer | 2400 |
+| links | Provides configuration for links in node panel (below) for each node. Look below for link configuration | JS array | [{ 'title': 'Icinga', 'url': '/cgi-bin/icinga2-classicui/extinfo.cgi?type=1&host={icinga_name}', 'type': 'link', 'newTab': true }, … ] |
+
+### Edge (link) panel subsection
+
+Provides configuration for link (edge) informational panel. Called `link_panel`.
+
+| Variable name | Description | Type | Example (default) |
+|----------------------------|---------------------------------------------------------------------------------------------------------|----------|----------------------------------------------------------------------------------------------------------------------------------------|
+| link_panel_id | Edge panel DOM element identifier | string | 'link_panel' |
+| link_panel_close_button_id | Edge panel close button DOM element id | string | 'link_panel_close' |
+| fadeTime | Time to fade out panel in milliseconds | integer | 400 |
+| holdTime | Time to hold panel in milliseconds | integer | 1200 |
+| links | Provides configuration for links in edge panel (below) for each node. Look below for link configuration | JS array | [{ 'title': 'Icinga', 'url': '/cgi-bin/icinga2-classicui/extinfo.cgi?type=1&host={icinga_name}', 'type': 'link', 'newTab': true }, … ] |
+
+### Information links for panels
+Information about links objects for node and edges panels.
+
+| Variable name | Description | Type | Example (default) |
+|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|--------------------------------------------------------------------|
+| title | Label of link |  | 'icinga' |
+| url | URL of link (contains tags to replace). Each tag is covered by brackets { }. Possible,tags to replace for nodes: {icinga_name},{ip},{name},{model}. Possible tags to replace for edges: {comment}, {src.db_id}, {dst.db_id}, {link_speed}, {src.port_id}, {dst.port_id}, {src.id}, {dst.id} | string | '/cgi-bin/icinga2-classicui/extinfo.cgi?type=1&host={icinga_name}' |
+| type | Type of link ('link' or 'popup'). link – acts as generic link, popup – creates popup window when clicking (may be blocked by browser) | string | 'link' |
+| newTab | Open link in new tab. Works for link type. | boolean | true |
+| popupSize | Size of popup window. JavaScript object. Contains 'width' and 'height',variables - integer size of popup in pixels. | JS object | { 'width': 300, 'height': 400 } |
+| popupName | Name of popup. Contains tags to replace. | string | 'icinga - {icinga_name}' |
+
+### Tabstop
+
+Settings of tab navigation module. Responsible for TAB, SHIFT+TAB navigation. Subsection called  `tabStop`.
+
+| Variable name | Description | Type | Example (default) |
+|---------------|--------------------------|---------|-------------------|
+| enabled | Enable UI.TabStop module | boolean | true |
+
+### Notifications
+
+Settings of UI notifications. Subsection called `notifications`.
+
+| Variable name | Description | Type | Example (default) |
+|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| tryUseDesktop | Try to use HTML5 desktop notification API | boolean | true |
+| showTime | Show time for Desktop notifications | integer | 900 |
+| sounds | JS object to specify sounds to be played during different raise of different types of notifications.  Notification types: info – System information; warning – Node enters warning state (packet loss, etc); error – Node goes or still down;  ok – Node goes up;  It's a key-value object. 'key' – string – notification type; 'value' – string – relative path of sound file. | JS object | { 'info': '/sounds/KDE-Sys-App-Message.ogg', 'warning': '/sounds/KDE-Sys-Warning.ogg', 'error': '/sounds/KDE-Sys-App-Error.ogg', 'ok': '/sounds/KDE-Sys-App-Positive.ogg' } |
+| toastr | Specify toast notification extension parameters used when Desktop notifications not available. Look http://codeseven.github.io/toastr/demo.html to get behavior you want. | JS object | { ... } |
+
+### Search
+
+Subsection called `search`. It defines behavior of search field.
+
+| Variable name | Description                     | Type    | Example (default)  |
+|---------------|---------------------------------|---------|--------------------|
+| enabled       | Set's if search field isenabled | boolean | true               |
+| searchInputId | Search field DOM element id     | string  | 'node-name-search' |
+
+
