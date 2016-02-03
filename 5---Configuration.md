@@ -231,3 +231,120 @@ Subsection called `search`. It defines behavior of search field.
 | searchInputId | Search field DOM element id     | string  | 'node-name-search' |
 
 
+#Notifications server
+
+Notifications server configuration located in `notifications/config.json` file. Here you may change basic configuration of NetGraphz2 notifications server.
+
+| Variable name | Description                     | Type   | Example (default) |
+|---------------|---------------------------------|--------|-------------------|
+| host          | Hostname that identifies server | string | 'localhost'       |
+
+##Icinga2 scripts HTTP API (RPC) settings
+
+Section `api`. Provides settings for HTTP server to handle Icinga2 event scripts.
+
+| Variable name | Description | Type | Example (default) |
+|----------------|--------------------------------------------------------------------------------------------------------------------|-----------|------------------------------------------------|
+| authEnabled | Enable authentication | boolean | true |
+| authTokensPath | Path to the authentication tokens collection file | string | 'auth_tokens.json' |
+| listenAll | Listen on all addresses (0.0.0.0) | boolean | false |
+| port | Listen TCP port | integer | 3434 |
+| address | Listen address | string | '127.0.0.1' |
+| icinga | Icinga2,event forward settings. 'broadcast_user' – Icinga user to resend it's notifications to all connected users | JS object | { 'broadcast_user': '_netgraphz2_notify_all' } |
+
+### Aggregation subsection
+Subsection `aggregation` configures event aggregation function of the notification server.
+
+| Variable name | Description | Type | Example (default) |
+|---------------|----------------------------------------------|---------|-------------------|
+| enabled | Enable event aggregation | boolean | true |
+| time | Time to wait for aggregation in milliseconds | integer | 1000 |
+
+### Rate limit subsection
+Subsection `rateLimit` configures event processign rate limit. It's designed to prevent notification server hangs if network suddenly goes down.
+
+| Variable name | Description | Type | Example (default) |
+|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|---------|-------------------|
+| enabled | Enable event rate limit | boolean | true |
+| time | Time to reset event rate counter in milliseconds | integer | 1000 |
+| rate | Maximal number events in time period (specified in 'time' option) before rate limited gets activated | integer | 10 |
+| overrate | Action when rate limit exceeds. Two possible values: 'queue' - put new events in queue and process after time, 'drop' - drop new events without processing. | string | 'queue' |
+
+
+##Neo4j NetGraphz settings
+
+Section called `netgraphzdb`. Settings of graph database.
+
+| Variable name | Description | Type | Example (default) |
+|---------------|----------------------------------------------------------------------------|-----------|-------------------------------------------|
+| port | Port of neo4j API | integer | 7474 |
+| useAuth | Use authentication for server | boolean | true |
+| auth | Authentication data. JSON object with string properties login and password | JS object | { 'login': 'neo4j', 'password': 'neo4j' } |
+
+##Server section
+
+Section called `notificator`. It provides settings for WebSocket connection listener.
+
+| Variable name | Description        | Type    | Example (default) |
+|---------------|--------------------|---------|-------------------|
+| port          | TCP port to listen | integer | 3433              |
+
+# Backend server
+Backend configuration located in the `backend/bin/config.json` file. Default configuration values located there.
+
+## Daemon section
+General daemon settings. Section `daemon`.
+
+| Variable name | Description                | Type    | Example (default)                  |
+|---------------|----------------------------|---------|------------------------------------|
+| log_file      | Log file path              | string  | /var/log/netgraphz2/ng_backend.log |
+| rpc_port      | gRPC server listening port | integer | 8088                               |
+
+## State section
+Settings for ng_state module. Responsible for state fetching, processing and caching.
+
+### Cache subsection
+Cache settings for ng_state module. Subsection called `cache`.
+
+| Variable name | Description | Type | Example (default) |
+|---------------|------------------------------------------------------------------------------------------------------|---------|-------------------|
+| ttl | TTL of the cache records in milliseconds. If TTL is expired, a new request to the state source sent. | integer | 10000 |
+
+###Icinga2 subsection
+Icinga2 MKLiveStatus state source settings of ng_state module. Subsection called `icinga`.
+
+| Variable name | Description | Type | Example (default) |
+|-----------------|----------------------------------------------------------------|---------|-------------------|
+| host | MKLiveStatus host name | string | localhost |
+| port | MKLiveStatus port | integer | 6558 |
+| use_unix_socket | Use Unix family socket to access MKLiveStatus | boolean | false |
+| unix_socket | Unix socket path (used when use_unix_socket option is enabled) | string | '' |
+| timeout_enabled | Enable MKLiveStatus connection timeout | boolean | true |
+| timeout | Connection timeout in milliseconds | integer | 5000 |
+
+# Graph section
+
+Settings for Neo4j graph database. Section called `graph`.
+
+| Variable name | Description | Type | Example (default) |
+|---------------|---------------------------------------------------------------------------------------------------------------------------|--------|-------------------------------------|
+| url | Neo4j database without /db suffix. Here you can also specify credentials. URL format: http://username:password@host:port/ | string | http://neo4j:changed@localhost:7474 |
+
+# Metric section
+Settings of the ng_metric module. Section called `ng_metric`.
+
+## Memory storage subsection
+Provides section for the in-RAM metric storage
+
+| Variable name | Description | Type | Example (default) |
+|---------------|----------------------------------------------------------------------------------------------------|---------|-------------------|
+| capacity | Storage capacity. Specifies how many values of each metric hold in RAM. E.g - size of ring buffer. | integer | 5 |
+
+## Collectd source subsection.
+Subsection `collectd` provider settings for Collectd binary protocol listener. To collect metrics you should point your collectd `network` plugin to correct server address and port.
+
+| Variable name | Description | Type | Example (default) |
+|---------------|-------------------------------------------------|---------|-------------------|
+| host | Listening address for collectd listener | string | '0.0.0.0' |
+| port | UDP port to listen for collectd binary messages | integer | 27015 |
+
