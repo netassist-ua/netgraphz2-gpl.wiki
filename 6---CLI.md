@@ -26,3 +26,23 @@ In order to execute server commands you should connect to the server first. Conn
 > Connecting to localhost:8088
 
 > Connected successfuly!
+
+# Command options
+Almost every command contains optional arguments. Optional arguments specified in format: 
+
+`option=value` or `option="long string value"`
+
+
+# Commands
+## list
+List command accepts following syntax:
+
+> list object [options]
+
+For now only supported object is metric. Other objects are planned to implement in CLI.
+
+* skip - Number of records to skip from the top
+* take - Number of records to print
+
+## quit
+Close the application. Also may be done pressing CTRL+D twice.
