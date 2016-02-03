@@ -9,11 +9,9 @@ Neo4j shell configuration Before starting manipulating graph database we recomme
 
 In order to make shell works in Debian Jessie edit `/etc/neo4j/neo4j.properties`  neo4j configuration file and uncomment following sections:
 
-> remote_shell_enabled=true
-
-> remote_shell_host=127.0.0.1
-
-> remote_shell_port=1337
+    remote_shell_enabled=true
+    remote_shell_host=127.0.0.1
+    remote_shell_port=1337
 
 Then, you should save modifications to file and restart neo4j service. In Debian you can use following command:
 
@@ -25,11 +23,9 @@ Now you should be able to use neo4j-shell.
 
 Shell should start and print output like:
 
-> Welcome to the Neo4j Shell! Enter 'help' for a list of commands
+    Welcome to the Neo4j Shell! Enter 'help' for a list of commands
+    NOTE: Remote Neo4j graph database service 'shell' at port 1337
+    
+    neo4j-sh (?)$
 
-> NOTE: Remote Neo4j graph database service 'shell' at port 1337
-
->
-
-> neo4j-sh (?)$
 Now you can quit from the shell: type quit and press Enter.
