@@ -1,5 +1,5 @@
 # Web frontend
-Web front-end Phalcon-based application is configured by main configuration file located in `web-phalcon/app/config/config.php` relative to your installation path. This Phalcon application configuration file, it uses PHP array syntax to specify configuration variable values. Most of server-side parameters like neo4j database connection, MongoDB connection, company information, Icinga2 LiveStatus connection address and port. Configuration variables names are case sensitive!
+Web front-end Phalcon-based application is configured by main configuration file located in `web-phalcon/app/config/config.php` relative to your installation path. This Phalcon application configuration file, it uses PHP array syntax to specify configuration variable values. Most of server-side parameters like gRPC backend server connection, MongoDB connection, company information. Configuration variables names are case sensitive!
 
 Configuration syntax look like:
 
@@ -92,6 +92,12 @@ File syntax look like:
     ...
     };
     })();
+
+## General
+
+| Variable name        | Description                                                                                                                                      | Type        | Example (default) |
+|----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|-------------|-------------------|
+| default_state_source | Specifies default state source. Used to display node colors on graph. If parameter value set to null, source with latest timestamp will be used. | string|null | null              |
 
 ## Communication section
 
