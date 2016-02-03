@@ -15,11 +15,11 @@ In order to make shell works in Debian Jessie edit `/etc/neo4j/neo4j.properties`
 
 Then, you should save modifications to file and restart neo4j service. In Debian you can use following command:
 
-`service neo4j restart`
- 
+    service neo4j restart
+
 Now you should be able to use neo4j-shell.
 
-`neo4j-shell`
+    neo4j-shell
 
 Shell should start and print output like:
 
