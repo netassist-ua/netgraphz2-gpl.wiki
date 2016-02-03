@@ -134,3 +134,30 @@ Graph renderer engine (Cytoscape.js) and Layout algrorithm parameters. Section n
 | autoResizeContainer | Automatically resize container dimensions when window resizes | boolean | true |
 | effective_state_palette | Sets default color palette for effective node states: 0 - up; 1 - down; 2 - warning; 3 - unknown; 4 - flapping | JS object | { 0: "#86D95D", 1: "#FC766D", 2: "#F0DE78", 3: "#CCD5ED", 4: "#70C5CF" } |
 | default_node_color | Specifies default node color if no monitoring information attached | string | '#8C8B76' |
+
+### Layout subsection
+
+Layout algorithm paramaters
+
+| Variable name | Description | Type | Example (default) |
+|--------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|-----------|-------------------|
+| name | Layout algorith to be used. Currently we support only ported version of ForceAtlas2. | string | 'forceAtlas2' |
+| animate | Animate layout changes | boolean | true |
+| refresh | Number of page refreshes between rendering | integer | 1 |
+| ungrabifyWhileSimulating | Disable node grabbing ablities when simulation is running | boolean | true |
+| fit | Try to fit nodes into view port (container) | boolean | true |
+| zoomNodeLevel | Level to zoom in/out when node was double clicked | float | 1.75 |
+| padding | Padding around simulational field in px | integer | 30 |
+| boundingBox | Constrain layout bounds{ x1, y1, x2, y2 } or { x1, y1, w, h } or null (undefined) | JS object | undefined |
+| useWebWorker | Use WebWorker to run simulation. You should use it, otherwise application will tun into laggy mess. | boolean | true |
+| linLogMode | LinLog mode of layout algorithm (forceAtlas2) | boolean | false |
+| outboundAttractionDistribution | Enable outbound attraction distribution for algorithm. It makes final result a little wider. | boolean | false |
+| adjustSizes | Adjust simulation sizes to extend space between nodes | boolean | true |
+| spreadAfterStop | Spread out nodes after layout finishes (to prevent jams) | boolean | true |
+| edgeWeightInfluence | Coefficient of edge influence | float | 0 |
+| scallingRatio | Scaling ratio of simulation. Important parameter: it set up physical dimensions scaling and affects on how far node clusters would be after simulation | float | 3.0 |
+| strongGravityMode | Turns on strong gravity (R^2) mode | boolean | false |
+| gravity | Gravity coefficient | float | 0.95 |
+| slowDown | Slow down coefficient for equations of motion step integration | float | 0.2 |
+| infinite | Infinite simulation, don't count on potential energies values. Not implemented yet. | boolean | true |
+
