@@ -43,7 +43,7 @@ Install required packages
 
 * Install py2neo Python2 extension. Required to run Icinga2 configuration generator script, importer scripts for our customer. If you set up graph from the stratch, probably you don't need this extensions so you can skip this step.
 
-` pip install py2neo `
+        pip install py2neo
 
 * Compile and install PHP Phalcon extension. Required to run NetGraphz2 web interface
 
@@ -59,7 +59,7 @@ Install required packages
 
 * Install PECL Spl_Types extension
 
-` pecl install SPL_Types `
+        pecl install SPL_Types
 
 * Enable PECL Spl_Types extension. Append line: `extension=spl_types.so` into your php.ini. In Debian Jessie:
 
@@ -69,11 +69,11 @@ Install required packages
 * Configure PHP FPM:
  *  Set listening TCP port to 9000 for pool (/etc/php5/fpm/pool.d/www.conf in Debian):
 
-   `listen = 127.0.0.1:9000`
-
-    and comment or delete line
+          listen = 127.0.0.1:9000
  
-   `listen = /var/run/php5-fpm.sock`
+ * ...comment or delete line
+ 
+          listen = /var/run/php5-fpm.sock
 
      Change automatic restart parameters (PHP sometimes falls down with SEGV) for daemon (/etc/php5/fpm/php-fpm.conf in Debian): 
 
@@ -93,36 +93,38 @@ For Debian Jessie use `service php5-fpm restart` and `service apache2 restart` c
 * Download and install protobuf 3
    * Download release package: 
 
-     `wget https://github.com/google/protobuf/archive/v3.0.0-beta-2.zip`
+            wget https://github.com/google/protobuf/archive/v3.0.0-beta-2.zip
   
    * Unpack release package:
-   `unzip -x v3.0.0-beta-2.zip`
+
+            unzip -x v3.0.0-beta-2.zip
 
    * Install prequirements: curl, autoconf, automake, libtool g++, gcc, make.
 
      For Debian Jessie: 
-     `apt-get install curl autoconf automake libtool g"++"`
+
+            apt-get install curl autoconf automake libtool g"++"
 
    * Compile and install: 
-   
-        cd protobuf-3.0.0-beta-2
-        ./autogen.sh
-        ./configure
-        make
-        make install
-        ldconfig
+  
+            cd protobuf-3.0.0-beta-2
+            ./autogen.sh
+            ./configure
+            make
+            make install
+            ldconfig
 
 * Download gRPC 0.10.2 release: 
 
-   `wget "https://github.com/grpc/grpc/archive/release-0_10_2.zip"`
+        wget "https://github.com/grpc/grpc/archive/release-0_10_2.zip"
 
 * Install dependencies: zlib, openssl development files. For Debian execute: 
 
-   `apt-get install zlib1g-dev libssl-dev`
+        apt-get install zlib1g-dev libssl-dev
 
 * Unpack gRPC release package:
 
-   `unzip -x release-0_10_2.zip`
+        unzip -x release-0_10_2.zip
 
 * Compile and install
    
@@ -148,31 +150,28 @@ For Debian Jessie use `service php5-fpm restart` and `service apache2 restart` c
 # Notifications server
 First of all you should install Node.js and NPM (Node.js package manager). You need Node.js version 0.10.2 or later to run notification server. Usual steps for Debian Jessie +:
 
-`apt-get install nodejs nodejs-dev npm`
-
-`ln -s /usr/bin/nodejs /usr/bin/node` - required
+    apt-get install nodejs nodejs-dev npm
+    ln -s /usr/bin/nodejs /usr/bin/node
 
 After installing packages, follow `notifications` subfolder and download dependencies for notification server application.
 
-`cd notifications`
-
-`npm install`
+    cd notifications
+    npm install
 
 ## Systemd startup unit
 We have a systemd startup file for Notification server. It has path `/opt/netgraphz2-gpl` default path to the notification server application. If you have other installation location, you can change path by modifying this startup definition file. To enable this startup definition:
 
-`cp systemd/netgraphz2.notifications.service /lib/systemd/system`
-
-`systemctl enable netgraphz2.notifications`
+    cp systemd/netgraphz2.notifications.service /lib/systemd/system`
+    systemctl enable netgraphz2.notifications`
 
 # Backend
 First you should have  Golang runtime >= 1.3.3 installed. In Debian Jessie we have usual boring steps:
 
-`apt-get install golang` 
+    apt-get install golang
 
 In order to obtain dependencies you should have Bazaar and Git client installed. For Debian Jessie:
 
-`apt-get install bzr git`
+    apt-get install bzr git
 
 ## Obtain dependencies
 
@@ -217,25 +216,25 @@ After installation of required packages, installing web frontend is easy.
 If you want to use Apache 2.4 on Debian Jessie, you can follow next steps:
 * Execute from installation directory:
 
-    mkdir web-phalcon/app/cache`
-    chown 777 web-phalcon/app/cache`
+        mkdir web-phalcon/app/cache
+        chown 777 web-phalcon/app/cache
 
 * Copy basic site definition (001-netgraphz2.conf) from `apache2` subfolder of the installation directory to your apache2 site-available directory (`/etc/apache2/sites-available`). 
 * Edit copied site definition file in the apache2 directory. Change ServerName, DocumentRoot, ServerAdmin, Directory section path and ProxyPassMatch to your actual values.
-* Enable NetGraphz2 site by executing command `a2ensite 001-netgraphz2`
+* Enable NetGraphz2 site by executing command
+
+        a2ensite 001-netgraphz2
+
 * Restart PHP-FPM and Apache2 
 
-`service apache2 restart` 
-
-`service php5-fpm restart`
+        service apache2 restart
+        service php5-fpm restart
 
 ## MongoDB user settings database
 
 To get NetGraphz2 user accounts working, you should install MongoDB database dump into your MongoDB server. To install working database dump run mongorestore command from mongo directory relative to the installation location. It will import installation database to database name 'netgraphz2'.
 
-`cd mongo`
-
-`mongorestore`
+    cd mongo
+    mongorestore
 
 Access to the MongoDB is available though the mongo CLI application.
-
