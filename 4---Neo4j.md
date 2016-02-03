@@ -1,7 +1,13 @@
 # Neo4j web shell
 
-Once you have installed neo4j, you can enter neo4j web interface by following http://[your server address]:7474/ URL. Here you may change default access credentials and execute some Cypher queries.  We recommend to use neo4j shell which is more powerful and less fancy. You may find instructions how to enable it below.
-Neo4j shell configuration Before starting manipulating graph database we recommend to enable neo4j shell on localhost. In order to make shell works in Debian Jessie edit /etc/neo4j/neo4j.properties  neo4j configuration file and uncomment following sections:
+Once you have installed neo4j, you can enter neo4j web interface by following `http://[your server address]:7474/` URL. Here you may change default access credentials and execute some Cypher queries. 
+
+#Neo4j CLI
+We recommend to use neo4j shell which is more powerful and less fancy. You may find instructions how to enable it below.
+
+Neo4j shell configuration Before starting manipulating graph database we recommend to enable neo4j shell on localhost. 
+
+In order to make shell works in Debian Jessie edit `/etc/neo4j/neo4j.properties`  neo4j configuration file and uncomment following sections:
 
 > remote_shell_enabled=true
 
