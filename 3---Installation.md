@@ -103,7 +103,7 @@ For Debian Jessie use `service php5-fpm restart` and `service apache2 restart` c
 
      For Debian Jessie: 
 
-            apt-get install curl autoconf automake libtool g"++"
+          apt-get install curl autoconf automake libtool g"++"
 
    * Compile and install: 
   
