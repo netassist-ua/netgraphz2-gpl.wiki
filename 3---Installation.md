@@ -238,3 +238,37 @@ To get NetGraphz2 user accounts working, you should install MongoDB database dum
     mongorestore
 
 Access to the MongoDB is available though the mongo CLI application.
+
+# Linking Icinga2
+After installation of Icinga2 monitoring system, enable Icinga2 MKLiveStatus extension (https://github.com/Icinga/icinga2/blob/master/doc/15-livestatus.md). Place LiveStatus configuration file into /etc/icinga2/conf.d/livestatus.conf with following contents:  
+
+    library "livestatus"
+    object LivestatusListener "livestatus-tcp" {
+      socket_type = "tcp"
+      bind_host = "127.0.0.1"
+      bind_port = "6558"
+    }
+
+    object LivestatusListener "livestatus-unix" {
+      socket_type = "unix"
+      socket_path = "/var/run/icinga2/cmd/livestatus"
+    }
+
+The following configuration will assign listening address to 127.0.0.1 and listening port to 6558 (TCP) and unix socket to /var/run/icinga2/cmd/livestatus. It's possible to choose other ports if you configure web-application correctly. 
+
+*  Configure Icinga2 scripts (`icinga_scripts/config.json`). Default port of notifier API is set to be 3434 TCP.
+*  Link Icinga2 configuration directories:
+
+        cd /etc/icinga2
+        ln -s /opt/netgraphz2/icinga/scripts/ scripts.netgraphz2
+        ln -s /opt/netgraphz2/icinga/conf.d/ netgraphz2.d
+
+*  Edit `icinga2.conf`, add line:
+
+        include_recursive "netgraphz2.d"
+
+*  OPTIONAL: Generate Icinga2 configuration stubs from existing graph database using utility located in `icinga/config_generator` directory (look in "Icinga2 host configuration stubs generator" chapter)
+
+*  Add your hosts configuration into Icinga2 and restart Icinga2
+
+        service icinga2 restart
