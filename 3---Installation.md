@@ -24,7 +24,9 @@ Create pid files directory
 ## Basic packages
 * Install required applications and components: Neo4j, MongoDB, PHP >= 5.6 + FPM, PHP phalcon extension, Apache HTTPd or NGINX web-server with FastCGI support (we recommend to use Apache 2.4 with proxy_fcgi extension), Python2 >= 2.7.5, Icinga 2
 
-In Debian Jessie you can install it all by following commands:
+In Debian Jessie you can install it all by following commands.
+
+Add repositories for thrird-party applications:
 
     wget -O - https://debian.neo4j.org/neotechnology.gpg.key | sudo apt-key add - 
     echo 'deb http://debian.neo4j.org/repo stable/' >/tmp/neo4j.list
@@ -34,8 +36,10 @@ In Debian Jessie you can install it all by following commands:
     echo 'deb http://packages.icinga.org/debian icinga-jessie main' > /etc/apt/sources.list.d/icinga.list
     echo 'deb-src http://packages.icinga.org/debian icinga-jessie main' >> /etc/apt/sources.list.d/icinga.list
     apt-get update
-    
-` apt-get install neo4j icinga2 mongodb python python-dev python-pip apache2 php5-dev gcc libpcre3-dev git php5 php5-fpm php5-mongo php5-json php5-mysql php5-imagick php5-intl php5-gd php5-memcache php5-memcached  php5-rrd php-pear php5-mcrypt make `
+
+Install required packages 
+
+`apt-get install neo4j icinga2 mongodb python python-dev python-pip apache2 php5-dev gcc libpcre3-dev git php5 php5-fpm php5-mongo php5-json php5-mysql php5-imagick php5-intl php5-gd php5-memcache php5-memcached php5-rrd php-pear php5-mcrypt make`
 
 * Install py2neo Python2 extension. Required to run Icinga2 configuration generator script, importer scripts for our customer. If you set up graph from the stratch, probably you don't need this extensions so you can skip this step.
 
@@ -43,19 +47,15 @@ In Debian Jessie you can install it all by following commands:
 
 * Compile and install PHP Phalcon extension. Required to run NetGraphz2 web interface
 
-` cd /usr/src `
-
-` git clone --depth=1 git://github.com/phalcon/cphalcon.git `
-
-` cd cphalcon/build `
-
-` ./install `
+        cd /usr/src
+        git clone --depth=1 git://github.com/phalcon/cphalcon.git
+        cd cphalcon/build
+        ./install
 
 * Enable Phalcon PHP extension. Append line: `extension=phalcon.so` into your php.ini . In Debian Jessie better use following commands:
 
-` echo 'extension=phalcon.so' > /etc/php5/mods-available/phalcon.ini `
-
-` php5enmod phalcon `
+        echo 'extension=phalcon.so' > /etc/php5/mods-available/phalcon.ini
+        php5enmod phalcon `
 
 * Install PECL Spl_Types extension
 
@@ -63,9 +63,8 @@ In Debian Jessie you can install it all by following commands:
 
 * Enable PECL Spl_Types extension. Append line: `extension=spl_types.so` into your php.ini. In Debian Jessie:
 
-` echo 'extension=spl_types.so' > /etc/php5/mods-available/spl_types.ini `
-
-` php5enmod spl_types`
+        echo 'extension=spl_types.so' > /etc/php5/mods-available/spl_types.ini
+        php5enmod spl_types
 
 * Configure PHP FPM:
  *  Set listening TCP port to 9000 for pool (/etc/php5/fpm/pool.d/www.conf in Debian):
@@ -78,14 +77,13 @@ In Debian Jessie you can install it all by following commands:
 
      Change automatic restart parameters (PHP sometimes falls down with SEGV) for daemon (/etc/php5/fpm/php-fpm.conf in Debian): 
 
-     `emergency_restart_threshold = 2`
-
-     `emergency_restart_interval = 5s`
+          emergency_restart_threshold = 2
+          emergency_restart_interval = 5s
 
 * Configure your web-server to enable URL rewrite, PHP FastCGI processing. For Debian Jessie:
 
-`a2enmod proxy_fcgi`
-`a2enmod rewrite`
+        a2enmod proxy_fcgi
+        a2enmod rewrite
 
 * Restart PHP-FPM and Apache2
 
@@ -107,17 +105,12 @@ For Debian Jessie use `service php5-fpm restart` and `service apache2 restart` c
 
    * Compile and install: 
    
-     `cd protobuf-3.0.0-beta-2` 
-
-     `./autogen.sh `
-
-     `./configure `
-
-     `make`
-
-     `make install `
-
-     `ldconfig`
+    cd protobuf-3.0.0-beta-2
+    ./autogen.sh
+    ./configure
+    make
+    make install
+    ldconfig
 
 * Download gRPC 0.10.2 release: 
 
