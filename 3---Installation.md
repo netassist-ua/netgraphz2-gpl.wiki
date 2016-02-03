@@ -5,7 +5,7 @@
 # Prerequirements installation
 
 ## Basic packages
-* Install required applications and components: Neo4j, MongoDB, Node.js >= 0.10.2, PHP >= 5.6 + FPM, PHP phalcon extension, Apache HTTPd or NGINX web-server with FastCGI support (we recommend to use Apache 2.4 with proxy_fcgi extension), Python2 >= 2.7.5, Icinga 2, Golang runtime >= 1.3.3
+* Install required applications and components: Neo4j, MongoDB, PHP >= 5.6 + FPM, PHP phalcon extension, Apache HTTPd or NGINX web-server with FastCGI support (we recommend to use Apache 2.4 with proxy_fcgi extension), Python2 >= 2.7.5, Icinga 2
 
 In Debian Jessie you can install it all by following commands:
 
@@ -25,7 +25,7 @@ In Debian Jessie you can install it all by following commands:
 
 ` apt-get update `
 
-` apt-get install neo4j icinga2 mongodb python python-dev python-pip nodejs apache2 golang php5-dev gcc libpcre3-dev git php5 php5-fpm php5-mongo php5-json php5-mysql php5-imagick php5-intl php5-gd php5-memcache php5-memcached  php5-rrd php-pear php5-mcrypt make nodejs-dev`
+` apt-get install neo4j icinga2 mongodb python python-dev python-pip apache2 php5-dev gcc libpcre3-dev git php5 php5-fpm php5-mongo php5-json php5-mysql php5-imagick php5-intl php5-gd php5-memcache php5-memcached  php5-rrd php-pear php5-mcrypt make`
 
 * Install py2neo Python2 extension. Required to run Icinga2 configuration generator script, importer scripts for our customer. If you set up graph from the stratch, probably you don't need this extensions so you can skip this step.
 
@@ -147,4 +147,69 @@ For Debian Jessie use `service php5-fpm restart` command.
 
    `php5enmod grpc`
 
-# Backend daemon installation
+# Notifications server
+First of all you should install Node.js and NPM (Node.js package manager). You need Node.js version 0.10.2 or later to run notification server. Usual steps for Debian Jessie +:
+
+`apt-get install nodejs nodejs-dev npm`
+
+`ln -s /usr/bin/nodejs /usr/bin/node` - required
+
+After installing packages, follow `notifications` subfolder and download dependencies for notification server application.
+
+`cd notifications`
+
+`npm install`
+
+## Systemd startup
+We have a systemd startup file for Notification server. It has path `/opt/netgraphz2-gpl` default path to the notification server application. If you have other installation location, you can change path by modifying this startup definition file. To enable this startup definition:
+
+`cp netgraphz2.notifications.service /lib/systemd/system`
+
+`systemctl enable netgraphz2.notifications`
+
+# Backend
+First you should have  Golang runtime >= 1.3.3 installed. In Debian Jessie we have usual boring steps:
+
+`apt-get install golang` 
+
+In order to obtain dependencies you should have Bazaar and Git client installed. For Debian Jessie:
+
+`apt-get install bzr git`
+
+## Obtain dependencies
+
+Backend package use some external dependencies easy to obtain by Go utilities. Change directory to your installation location and execute following commands: 
+
+`cd backend`
+
+`pushd .`
+
+`cd src/ng_backend`
+
+`go get`
+
+`popd`
+
+`pushd .`
+
+`cd src/ng_cli`
+
+`go get`
+
+`popd`
+
+## Build and install backend:
+The final step is to build and install binaries. Change directory to your installation location and execute following commands: 
+
+`cd backend`
+
+`go build ng_backend`
+
+`go build ng_cli`
+
+`go install ng_backend`
+
+`go install ng_cli`
+
+Backend binary will be placed into `backend/bin` folder of the installation directory. There is a sample configuration file named `config.json` available at the same location.
+
