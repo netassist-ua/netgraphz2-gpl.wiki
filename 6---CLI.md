@@ -6,17 +6,13 @@ After compiling ng_cli (see the 2 - Installation) you will be able to run CLI ap
 
 Application should start up and prints initial prompt. 
 
-> NetGraphz2 shell
+    NetGraphz2 shell
+    NetAssist LLC, 2016
+    Artyom Arnautov, Philippe Duke
+    
+    Loading shell...
 
-> NetAssist LLC, 2016
-
-> Artyom Arnautov, Philippe Duke
-
->
- 
-> Loading shell...
-
-> NetGraphz2 > 
+    NetGraphz2 > 
 
 # Connecting
 In order to execute server commands you should connect to the server first. Connection is done by `connect` command. Host and port should be specified after `connect` command. Once shell connects to the server, response show up.
