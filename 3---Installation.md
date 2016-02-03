@@ -2,7 +2,26 @@
 * Clone or unpack release distribution archive into `/opt/netgraphz2-gpl`. You can setup NetGraphz2 into the custom path modifying configuration directives right way.
 * Every file and executable relative path is specified in respect of /opt/netgraphz2 in the instruction below.
 
+
 # Prerequirements installation
+
+## Users and folders
+
+Add `netgraphz2` user to your system in order to run NetGraphz2 applications
+
+`adduser netgraphz2 --system --disabled-password --no-create-home`
+
+Create log directory for the application
+
+`mkdir /var/log/netgraphz2`
+
+`chown netgraphz2 /var/log/netgraphz2`
+
+Create pid files directory
+
+`mkdir /var/run/netgraphz2/`
+
+`chown netgraphz2 /var/run/netgraphz2`
 
 ## Basic packages
 * Install required applications and components: Neo4j, MongoDB, PHP >= 5.6 + FPM, PHP phalcon extension, Apache HTTPd or NGINX web-server with FastCGI support (we recommend to use Apache 2.4 with proxy_fcgi extension), Python2 >= 2.7.5, Icinga 2
@@ -162,10 +181,10 @@ After installing packages, follow `notifications` subfolder and download depende
 
 `npm install`
 
-## Systemd startup
+## Systemd startup unit
 We have a systemd startup file for Notification server. It has path `/opt/netgraphz2-gpl` default path to the notification server application. If you have other installation location, you can change path by modifying this startup definition file. To enable this startup definition:
 
-`cp netgraphz2.notifications.service /lib/systemd/system`
+`cp systemd/netgraphz2.notifications.service /lib/systemd/system`
 
 `systemctl enable netgraphz2.notifications`
 
@@ -183,6 +202,8 @@ In order to obtain dependencies you should have Bazaar and Git client installed.
 Backend package use some external dependencies easy to obtain by Go utilities. Change directory to your installation location and execute following commands: 
 
 `cd backend`
+
+`source ./set_env`
 
 `pushd .`
 
@@ -205,6 +226,8 @@ The final step is to build and install binaries. Change directory to your instal
 
 `cd backend`
 
+`source ./set_env`
+
 `go build ng_backend`
 
 `go build ng_cli`
@@ -214,6 +237,14 @@ The final step is to build and install binaries. Change directory to your instal
 `go install ng_cli`
 
 Backend binary will be placed into `backend/bin` folder of the installation directory. There is a sample configuration file named `config.json` available at the same location.
+
+## Systemd startup unit
+We have a systemd startup file for backend. It has path `/opt/netgraphz2-gpl` default path to the notification server application. If you have other installation location, you can change path by modifying this startup definition file. To enable this startup definition:
+
+`cp systemd/netgraphz2.backend.service /lib/systemd/system`
+
+`systemctl enable netgraphz2.backend`
+
 
 # Web frontend
 After installation of required packages, installing web frontend is easy.
