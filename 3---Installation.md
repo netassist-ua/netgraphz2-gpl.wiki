@@ -1,5 +1,5 @@
 # Unpacking
-* Clone or unpack release distribution archive into `/opt/netgraphz2`. You can setup NetGraphz2 into the custom path modifying configuration directives right way.
+* Clone or unpack release distribution archive into `/opt/netgraphz2-gpl`. You can setup NetGraphz2 into the custom path modifying configuration directives right way.
 * Every file and executable relative path is specified in respect of /opt/netgraphz2 in the instruction below.
 
 # Prerequirements installation
