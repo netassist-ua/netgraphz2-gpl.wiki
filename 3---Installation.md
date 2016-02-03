@@ -71,13 +71,15 @@ In Debian Jessie you can install it all by following commands:
      `emergency_restart_threshold = 2`
 
      `emergency_restart_interval = 5s`
-* Configure your web-server to enable URL rewrite, PHP FastCGI processing. Point web-site root directory to `/opt/netgraphz2/web-phalcon/public`. If you want to use Apache 2.4 on Debian Jessie, you can follow next steps:
-      * Copy basic site definition (001-netgraphz2.conf) from apache2 subfolder of the installation directory to your apache2 site-available directory (/etc/apache2/sites-available). 
-      * Edit copied site definition file in the apache2 directory. Change ServerName, DocumentRoot, ServerAdmin, Directory section path and ProxyPassMatch to your actual values.
-      * Enable NetGraphz2 site by executing command `a2ensite 001-netgraphz2`
-* Restart PHP-FPM.
 
-For Debian Jessie use `service php5-fpm restart` command.
+* Configure your web-server to enable URL rewrite, PHP FastCGI processing. For Debian Jessie:
+
+`a2enmod proxy_fcgi`
+`a2enmod rewrite`
+
+* Restart PHP-FPM and Apache2
+
+For Debian Jessie use `service php5-fpm restart` and `service apache2 restart` commands.
 
 ## gRPC installation
 * Download and install protobuf 3
@@ -212,4 +214,36 @@ The final step is to build and install binaries. Change directory to your instal
 `go install ng_cli`
 
 Backend binary will be placed into `backend/bin` folder of the installation directory. There is a sample configuration file named `config.json` available at the same location.
+
+# Web frontend
+After installation of required packages, installing web frontend is easy.
+
+* Point web-site root directory to `web-phalcon/public` of your installation directory
+* Make directory with `web-phalcon/app/cache` and chmod it to `777`
+
+If you want to use Apache 2.4 on Debian Jessie, you can follow next steps:
+* Execute from installation directory:
+
+`mkdir web-phalcon/app/cache`
+
+`chown 777 web-phalcon/app/cache`
+
+* Copy basic site definition (001-netgraphz2.conf) from `apache2` subfolder of the installation directory to your apache2 site-available directory (`/etc/apache2/sites-available`). 
+* Edit copied site definition file in the apache2 directory. Change ServerName, DocumentRoot, ServerAdmin, Directory section path and ProxyPassMatch to your actual values.
+* Enable NetGraphz2 site by executing command `a2ensite 001-netgraphz2`
+* Restart PHP-FPM and Apache2 
+
+`service apache2 restart` 
+
+`service php5-fpm restart`
+
+## MongoDB user settings database
+
+To get NetGraphz2 user accounts working, you should install MongoDB database dump into your MongoDB server. To install working database dump run mongorestore command from mongo directory relative to the installation location. It will import installation database to database name 'netgraphz2'.
+
+`cd mongo`
+
+`mongorestore`
+
+Access to the MongoDB is available though the mongo CLI application.
 
