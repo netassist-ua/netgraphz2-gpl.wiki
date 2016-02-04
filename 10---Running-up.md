@@ -1,3 +1,9 @@
+#Systemd units
+If you have operating system that use systemd, we have a good news for you. Just follow ***Installation*** wiki page instructions and install systemd units into your system changing default installation directory path if needed. After installation you will be able to startup services by executing following commands:
+
+    systemctl start netgraphz2.notifications
+    systemctl start netgraphz2.backend
+
 #Notification server
 
 Notification server is node.js application which has some lack of daemonizaton.
