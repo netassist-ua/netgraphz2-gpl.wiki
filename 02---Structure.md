@@ -5,7 +5,7 @@ Application solution consists of several applications liked by API. Communicatio
 *  Client JS — core of visualization. Used to show graph, navigate through, search through and many more. It receives nodes from web-site, builds graph for use. It uses Cytoscape.js to perform node rendering and interaction. (folder: `web-phalcon/public/js`)
 *  Notifications server (Node.js) – Receives notification from monitoring system (Icinga) using it's RESTful API and monitoring notifications scripts. Gets node identifier, information and forwards notifications to users though WebSocket or AJAX LongPoll, also forwards chat messages from users. (folder: `notifications`)
 *  Icinga2 configuration generator (python) – Utility to generate configuration, traversing graph from root node using DFS. (folder: `icinga/config_generator`)
-*  Icinga2 notifications scripts (Node.js) – scripts to forward notifications from Icinga 2 to the notifications server (folder: `icinga/scripts`)
+*  Icinga2 notifications scripts (Node.js) – scripts to forward notifications from Icinga 2 to the notifications server. (folder: `icinga/scripts`)
 
 ## Request pipeline
 
