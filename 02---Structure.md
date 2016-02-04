@@ -6,3 +6,8 @@ Application solution consists of several applications liked by API. Communicatio
 *  Notifications server (Node.js) – Receives notification from monitoring system (Icinga) using it's RESTful API and monitoring notifications scripts. Gets node identifier, information and forwards notifications to users though WebSocket or AJAX LongPoll, also forwards chat messages from users. (folder: notifications)
 *  Icinga2 configuration generator (python) – Utility to generate configuration, traversing graph from root node using DFS. (folder: icinga_config_generator)
 *  Icinga2 notifications scripts (Node.js) – scripts to forward notifications from Icinga 2 to the notifications server
+
+## Request pipeline
+
+To get full imagination how NetGraphz2 works we give you request processing graph.
+![Request pipeline v2](https://raw.githubusercontent.com/netassist-ua/netgraphz2-gpl/master/docs/req_pipeline_v2.png)
