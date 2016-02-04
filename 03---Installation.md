@@ -279,3 +279,30 @@ The following configuration will assign listening address to 127.0.0.1 and liste
 *  Add your hosts configuration into Icinga2 and restart Icinga2
 
         service icinga2 restart
+
+# Putting all together
+
+By default NetGraphz2 is set up to run on following ports:
+
+* Notification server - 3433 for **socket.io**, 3433 for scripts API
+* Backend server - 8088 for RPC, 27015 for collectd listening port
+
+
+To get information about configuration file sections and location read ***Configuration*** page of this wiki.
+
+Web site is configured to access gRPC server on **localhost:8088**. It should work fine with default configurations.
+
+## Neo4j
+
+Backend server Neo4j configuration is pointed to **localhost:7474** with username **neo4j** and password **changed**.
+Notification server pointed to Neo4j database the same way.
+
+To make NetGraphz2 work you should change these values in notification and backend server configurations.
+
+## Notifications
+
+Correct URL to the **socket.io** server should be configurated in client JS configuration to make NetGraphz2 notifications work!
+
+## Icinga2 MKLiveStatus
+
+Default configuration for LiveStatus client on backend server - TCP connection to **localhost** on **port 6558**. You have to set up Icinga2 MKLiveStatus plugin on this port or change notifications server configuration.
