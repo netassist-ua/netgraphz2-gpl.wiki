@@ -2,7 +2,7 @@ NetGraphz2 CLI currently on the early stage. For now on it allow to see current 
 # Starting up
 After compiling ng_cli (see the 2 - Installation) you will be able to run CLI application from the `backend` folder of your installation directory.
 
-`./ng_cli`
+    ./ng_cli
 
 Application should start up and prints initial prompt. 
 
@@ -17,11 +17,9 @@ Application should start up and prints initial prompt.
 # Connecting
 In order to execute server commands you should connect to the server first. Connection is done by `connect` command. Host and port should be specified after `connect` command. Once shell connects to the server, response show up.
 
-> NetGraphz2 > connect localhost:8088
-
-> Connecting to localhost:8088
-
-> Connected successfuly!
+    NetGraphz2 > connect localhost:8088
+    Connecting to localhost:8088
+    Connected successfuly!
 
 # Command options
 Almost every command contains optional arguments. Optional arguments specified in format: 
@@ -33,7 +31,7 @@ Almost every command contains optional arguments. Optional arguments specified i
 ## list
 List command accepts following syntax:
 
-> list object [options]
+    list object [options]
 
 For now only supported object is metric. Other objects are planned to implement in CLI.
 
