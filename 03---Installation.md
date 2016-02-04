@@ -308,3 +308,7 @@ Correct URL to the **socket.io** server should be configurated in client JS conf
 ## Icinga2 MKLiveStatus
 
 Default configuration for LiveStatus client on backend server - TCP connection to **localhost** on **port 6558**. You have to set up Icinga2 MKLiveStatus plugin on this port or change notifications server configuration.
+
+## MongoDB
+
+MongoDB configuration is specified for PHP web site. If you have non-default configuration (localhost:27015, no auth) on your MongoDB instance, configure web-phalcon right way following wiki page instructions.
