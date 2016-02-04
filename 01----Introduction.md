@@ -8,8 +8,6 @@ Nodes and links are stored in graph database (neo4j) which allows application to
 
 Main web-interface is built on JavaScript. Rendering of graph performed by Cytoscape.js library which is leading library for graph draw and interaction. Additionally we use many other libraries under open license. Full list of used JavaScript libraries available at the document. At the same time structure of application own JS in pretty complex, but we don't use any sort of Bower, Require.js, AMD. We don't think that it's too much clever decision.
 
-Structure of application is partial. There is no central daemon which handles all application life cycle. NetGraphz2 based on several components connected between using internal API. Messaging are passing between configured systems. 
-
 The main goal of our project is to provide people good, reliable, fast tool to find out problems in theirs difficult network. Visual interface is the primary priority of project. Without ability to see network from bird-eye view you can't make clever decision about future upgrade and development plan. When you have lack of maps, you don't know anything that might happen. We are here to solve this problem using well-tested, reliable technologies and solutions.
 
 We want to TRY make your network management easy as possible!
