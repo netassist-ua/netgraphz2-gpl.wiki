@@ -1,3 +1,10 @@
+# Obtaining NetGraphz2
+To obtain latest development version of NetGraphz2 clone our git repository. By default we suppose installing NetGraphz2 into `/opt/netgraphz2-gpl` directory. For future purposes we call this directory as **installation root directory** or **installation directory**, path provided in documentation specified relative to this directory.
+
+    cd /opt
+    git clone "https://github.com/netassist-ua/netgraphz2-gpl.git"
+
+
 # Unpacking
 * Clone or unpack release distribution archive into `/opt/netgraphz2-gpl`. You can setup NetGraphz2 into the custom path modifying configuration directives right way.
 * Every file and executable relative path is specified in respect of /opt/netgraphz2 in the instruction below.
