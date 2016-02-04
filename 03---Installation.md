@@ -292,6 +292,8 @@ To get information about configuration file sections and location read ***Config
 
 Web site is configured to access gRPC server on **localhost:8088**. It should work fine with default configurations.
 
+After configuring NetGraphz2, start services follwing ***Running up*** page of this wiki.
+
 ## Neo4j
 
 Backend server Neo4j configuration is pointed to **localhost:7474** with username **neo4j** and password **changed**.
