@@ -176,6 +176,7 @@ Node information panel UI configuration. Called `node_panel`.
 | node_panel_close_button_id | Node panel close button DOM element id | string | 'node_panel_close' |
 | fadeTime | Time to fade out panel in milliseconds | integer | 400 |
 | holdTime | Time to hold panel in milliseconds | integer | 2400 |
+| waitTime | Time (in milliseconds) to wait after mouse over event before showing up node panel | integer | 900 |
 | links | Provides configuration for links in node panel (below) for each node. Look below for link configuration | JS array | [{ 'title': 'Icinga', 'url': '/cgi-bin/icinga2-classicui/extinfo.cgi?type=1&host={icinga_name}', 'type': 'link', 'newTab': true }, … ] |
 
 ### Edge (link) panel subsection
@@ -186,8 +187,9 @@ Provides configuration for link (edge) informational panel. Called `link_panel`.
 |----------------------------|---------------------------------------------------------------------------------------------------------|----------|----------------------------------------------------------------------------------------------------------------------------------------|
 | link_panel_id | Edge panel DOM element identifier | string | 'link_panel' |
 | link_panel_close_button_id | Edge panel close button DOM element id | string | 'link_panel_close' |
-| fadeTime | Time to fade out panel in milliseconds | integer | 400 |
-| holdTime | Time to hold panel in milliseconds | integer | 1200 |
+| fadeTime | Time to fade out panel in milliseconds | integer | 200 |
+| holdTime | Time to hold panel in milliseconds | integer | 600 |
+| waitTime | Time to wait after mouseover event before showing up panel in milliseconds | integer | 1200 |
 | links | Provides configuration for links in edge panel (below) for each node. Look below for link configuration | JS array | [{ 'title': 'Icinga', 'url': '/cgi-bin/icinga2-classicui/extinfo.cgi?type=1&host={icinga_name}', 'type': 'link', 'newTab': true }, … ] |
 
 ### Information links for panels
