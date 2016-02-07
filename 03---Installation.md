@@ -23,11 +23,6 @@ Create log directory for the application
     mkdir /var/log/netgraphz2
     chown netgraphz2 /var/log/netgraphz2
 
-Create pid files directory
-
-    mkdir /var/run/netgraphz2/
-    chown netgraphz2 /var/run/netgraphz2
-
 ## Basic packages
 * Install required applications and components: Neo4j, MongoDB, PHP >= 5.6 + FPM, PHP phalcon extension, Apache HTTPd or NGINX web-server with FastCGI support (we recommend to use Apache 2.4 with proxy_fcgi extension), Python2 >= 2.7.5, Icinga 2
 
