@@ -171,6 +171,10 @@ First you should have  Golang runtime >= 1.3.3 installed. In Debian Jessie we ha
 
     apt-get install golang
 
+We recommend also to install backported version of Golang runtime (some not very clever Debian maintainer broken compiler 08.02.2016)
+
+    apt-get install golang-go/jessie-backports
+
 In order to obtain dependencies you should have Bazaar and Git client installed. For Debian Jessie:
 
     apt-get install bzr git
