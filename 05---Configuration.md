@@ -299,8 +299,9 @@ General daemon settings. Section `daemon`.
 
 | Variable name | Description                | Type    | Example (default)                  |
 |---------------|----------------------------|---------|------------------------------------|
-| log_file      | Log file path              | string  | /var/log/netgraphz2/ng_backend.log |
+| log_file      | Log file path              | string  | '/var/log/netgraphz2/ng_backend.log' |
 | rpc_port      | gRPC server listening port | integer | 8088                               |
+| rpc_host      | gRPC server listening address | string | '127.0.0.1'                      |
 
 ## State section
 Settings for ng_state module. Responsible for state fetching, processing and caching.
