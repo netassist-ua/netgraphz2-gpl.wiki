@@ -38,5 +38,17 @@ For now only supported object is metric. Other objects are planned to implement 
 * skip - Number of records to skip from the top
 * take - Number of records to print
 
+## status
+
+Returns status of server: number of nodes, links and metrics. There may be more information implemented in future.
+
+    NetGraphz2 > status
+    Getting server status... 
+    
+    Server status: 
+     Nodes: 375
+     Links: 375
+     Metrics: 438
+
 ## quit
 Close the application. Also may be done pressing CTRL+D twice.
