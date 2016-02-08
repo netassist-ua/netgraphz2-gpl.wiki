@@ -128,7 +128,7 @@ command to install gPRC from already added backports repository. **PHP gRPC exte
 
 * Pull gRPC source from git **[need for all platforms including Debian]**
    
-        git clone https://github.com/grpc/grpc.git
+        git clone -b php_ext_argtype_fix https://github.com/netassist-ua/grpc.git
         cd grpc
         git submodule update --init
 
