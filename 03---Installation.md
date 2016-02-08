@@ -92,6 +92,12 @@ Install required packages
 For Debian Jessie use `service php5-fpm restart` and `service apache2 restart` commands.
 
 ## gRPC installation
+For Debian: you can skip compiling protobuf3, grpc from git source repositories. Just use
+
+    apt-get install libgrpc-dev
+
+command to install gPRC from already added backports repository. **PHP gRPC extension installation needed even for Debian.**
+
 * Download and install protobuf 3
    * Download release package: 
 
@@ -116,25 +122,22 @@ For Debian Jessie use `service php5-fpm restart` and `service apache2 restart` c
             make install
             ldconfig
 
-* Download gRPC 0.10.2 release: 
-
-        wget "https://github.com/grpc/grpc/archive/release-0_10_2.zip"
-
 * Install dependencies: zlib, openssl development files. For Debian execute: 
 
-        apt-get install zlib1g-dev libssl-dev
+        apt-get install zlib1g-dev libssl-dev autoconf build-essential libtool
 
-* Unpack gRPC release package:
-
-        unzip -x release-0_10_2.zip
-
-* Compile and install
+* Pull gRPC source from git **[need for all platforms including Debian]**
    
-        cd grpc-release-0_10_2
-        make
+        git clone https://github.com/grpc/grpc.git
+        cd grpc
+        git submodule update --init
+
+* Compile gRPC from git
+
+        make 
         make install
 
-* Compile and install PHP gRPC extension:
+* Compile and install PHP gRPC extension **[need for all platforms including Debian]**
    
         cd src/php/ext/grpc
         phpize
