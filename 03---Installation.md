@@ -16,7 +16,8 @@ To obtain latest development version of NetGraphz2 clone our git repository. By 
 
 Add `netgraphz2` user to your system in order to run NetGraphz2 applications
 
-`adduser netgraphz2 --system --disabled-password --no-create-home`
+    adduser netgraphz2 --system --disabled-password --no-create-home
+    usermod netgraphz2 -G daemon
 
 Create log directory for the application
 
