@@ -118,7 +118,7 @@ For Debian: libgprc-dev in repository is doesn't work well. Follow instructions 
 
         apt-get install zlib1g-dev libssl-dev autoconf build-essential libtool
 
-* Pull gRPC source from git **[need for all platforms including Debian]**
+* Pull gRPC source from git
    
         git clone -b php_ext_argtype_fix https://github.com/netassist-ua/grpc.git
         cd grpc
