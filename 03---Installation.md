@@ -97,7 +97,7 @@ For Debian: libgprc-dev in repository is doesn't work well. Follow instructions 
 * Download and install protobuf 3
    *  Clone git repository
 
-          git clone "https://github.com/netassist-ua/protobuf.git"
+            git clone "https://github.com/netassist-ua/protobuf.git"
 
    * Install prequirements: curl, autoconf, automake, libtool g++, gcc, make.
 
