@@ -97,7 +97,18 @@ File syntax look like:
 
 | Variable name        | Description                                                                                                                                      | Type        | Example (default) |
 |----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|-------------|-------------------|
-| default_state_source | Specifies default state source. Used to display node colors on graph. If parameter value set to null, source with latest timestamp will be used. | string|null | null              |
+| default_state_source | Specifies default state source. Used to display node colors on graph. If parameter value set to null, source with latest timestamp will be used.| string|null | null              |
+
+## Initialization section
+Settings file section `init` contains setting for initial graph loading by parts.
+
+| Variable name | Description                                       | Type   | Example (default)     |
+|---------------|---------------------------------------------------|--------|-----------------------|
+| node_part_size  | Ammount of nodes in each part to load | integer | 10 |
+| node_part_retry_wait  | Time to wait before retrying loading part (milliseconds) | integer | 1000 |
+| node_part_retry_times  | How many retries of nodes collection part loading to do before giving up whole graph loading | integer | 5 |
+
+
 
 ## Communication section
 
