@@ -211,6 +211,12 @@ We have a systemd startup file for backend. It has path `/opt/netgraphz2-gpl` de
 # Web frontend
 After installation of required packages, installing web frontend is easy.
 
+* Install vendor packages by Composer:
+
+        cd web-phalcon
+        curl -sS https://getcomposer.org/installer | php
+        php composer.phar install
+
 * Point web-site root directory to `web-phalcon/public` of your installation directory
 * Make directory with `web-phalcon/app/cache` and chmod it to `777`
 
